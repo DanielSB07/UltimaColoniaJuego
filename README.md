@@ -47,9 +47,4 @@ UltimaColoniaJuego/
 
 ## Autor
 
-**Daniel Santiago Becerra Alvarado**
-
-
-## Licencia
-
-[Indica la licencia, por ejemplo MIT, o escribe "Todos los derechos reservados" si no quieres que otros lo usen.]
+**Daniel Becerra**
