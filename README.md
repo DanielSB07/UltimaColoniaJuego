@@ -45,19 +45,10 @@ UltimaColoniaJuego/
 3. Abre el proyecto con la versión de Unity indicada.
 4. Ejecuta la escena principal desde el botón **Play**.
 
-## Controles
-
-| Acción | Control |
-|---|---|
-| Mover | [tecla o stick] |
-| Acción principal | [tecla o botón] |
-| Pausa | [tecla] |
-
 ## Autor
 
 **Daniel Santiago Becerra Alvarado**
-GitHub: [@DanielSB07](https://github.com/DanielSB07)
-LinkedIn: [linkedin.com/in/daniel-becerra123456](https://www.linkedin.com/in/daniel-becerra123456/)
+
 
 ## Licencia
 
