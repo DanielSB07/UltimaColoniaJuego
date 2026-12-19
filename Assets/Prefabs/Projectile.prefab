@@ -181,7 +181,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3107c8e7c29489947874b944eac8dd81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds2D
-  margin: 0.1
+  lowerBound: -10
+  upperBound: 8
+  lateralBound: 15
   reportGameOver: 0
 --- !u!114 &-6715129510816858456
 MonoBehaviour:

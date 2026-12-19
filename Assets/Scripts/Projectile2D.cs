@@ -2,11 +2,12 @@ using UnityEngine;
 
 public class Projectile2D : MonoBehaviour
 {
-    [SerializeField] private float speed = 15f;
+    public float speed = 10f;
+    private Rigidbody2D rb2d;
 
-    private void Update()
+    void Start()
     {
-        //misil hacia arriba
-        transform.Translate(Vector3.up * speed * Time.deltaTime);
+        rb2d = GetComponent<Rigidbody2D>();
+        rb2d.linearVelocity = Vector2.up * speed;
     }
 }

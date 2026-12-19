@@ -1,5 +1,3 @@
-
-
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -11,24 +9,33 @@ public class GameManager : MonoBehaviour
     [Header("Configuración de vidas")]
     [SerializeField] private int startingLives = 3;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip gameOverSound;
+    private AudioSource audioSource;
+
     public int Score { get; private set; }
+    public int HighScore { get; private set; }
     public int Lives { get; private set; }
     public bool IsGameOver { get; private set; }
 
-    //marcador, vidas, panel de Game Over
     public event Action<int> OnScoreChanged;
+    public event Action<int> OnHighScoreChanged;
     public event Action<int> OnLivesChanged;
     public event Action OnGameOver;
 
     private void Awake()
     {
-        //si ya existe una instancia, esta se destruye.
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
         Instance = this;
+
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
+
+        HighScore = PlayerPrefs.GetInt("HighScore", 0);
     }
 
     private void Start()
@@ -41,15 +48,22 @@ public class GameManager : MonoBehaviour
         OnScoreChanged?.Invoke(Score);
     }
 
-public void AddScore(int points)
+    public void AddScore(int points)
     {
         if (IsGameOver) return;
 
         Score += points;
         OnScoreChanged?.Invoke(Score);
+
+        if (Score > HighScore)
+        {
+            HighScore = Score;
+            PlayerPrefs.SetInt("HighScore", HighScore);
+            PlayerPrefs.Save();
+            OnHighScoreChanged?.Invoke(HighScore);
+        }
     }
 
-    //resta una vida
     public void LoseLife()
     {
         if (IsGameOver) return;
@@ -68,9 +82,13 @@ public void AddScore(int points)
         IsGameOver = true;
         OnGameOver?.Invoke();
         Debug.Log("GAME OVER");
+
+        if (gameOverSound != null)
+        {
+            audioSource.PlayOneShot(gameOverSound);
+        }
     }
 
-    //recarga la escena actual
     public void RestartGame()
     {
         Time.timeScale = 1f;
